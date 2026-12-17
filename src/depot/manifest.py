@@ -1,14 +1,6 @@
 """Batching, and the one branch that tells 3.11 from 3.12."""
 
-try:  # itertools.batched arrived in 3.12
-    from itertools import batched
-except ImportError:  # Python 3.11
-    from itertools import islice
-
-    def batched(iterable, n):
-        it = iter(iterable)
-        while chunk := tuple(islice(it, n)):
-            yield chunk
+from itertools import batched  # 3.12 and up only
 
 
 def pallets(parcels, per_pallet: int = 3) -> list[list]:
