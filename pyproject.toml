@@ -1,0 +1,11 @@
+[project]
+name = "depot-merge-gate"
+version = "1.0.0"
+description = "A small package that exists so a merge gate has something honest to gate"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
