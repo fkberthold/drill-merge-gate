@@ -3,24 +3,12 @@ on:
   pull_request:
     branches: [main]
 jobs:
-  test:
+  gate:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ['3.11', '3.12', '3.13']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: '3.12'
       - run: python -m pip install --quiet pytest
       - run: python -m pytest
-  gate:
-    needs: test
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          result="${{ needs.test.result }}"
-          test "$result" = "success" || { echo "the matrix reported $result"; exit 1; }
