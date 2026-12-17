@@ -1,0 +1,443 @@
+{
+  "what": "A merge blocked by a failing required status check, recorded from the API",
+  "recorded_by": "ghactions/gate_proof.py",
+  "started": "2026-12-17T07:24:35+00:00",
+  "finished": "2026-12-17T07:27:47+00:00",
+  "repo": "fkberthold/drill-merge-gate",
+  "repo_url": "https://github.com/fkberthold/drill-merge-gate",
+  "mode": "durable",
+  "base_branch": "main",
+  "repository_visibility": "public",
+  "rate_limit_remaining_before": 4965,
+  "timings": {
+    "protection_live_seconds": 0.3,
+    "protection_live_polls": 1,
+    "blocked_state_seconds": 0.5
+  },
+  "gaps": [],
+  "steps": [
+    {
+      "n": 1,
+      "name": "control: gate fails and is not required",
+      "label": "control",
+      "at": "2026-12-17T07:24:55+00:00",
+      "ok": true,
+      "note": "gate failure, mergeable_state unstable, mergeable True",
+      "evidence": {
+        "check_runs": {
+          "gate": {
+            "name": "gate",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-12-17T07:24:45Z",
+            "completed_at": "2026-12-17T07:24:52Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000464600/job/154125228290"
+          }
+        },
+        "pull_request": {
+          "number": 4,
+          "head_sha": "fc69630c2bef5ce2ffbd679c88cb0d0e674ea92c",
+          "base": "drill-gate-control-base-p597js",
+          "mergeable": true,
+          "mergeable_state": "unstable",
+          "html_url": "https://github.com/fkberthold/drill-merge-gate/pull/4"
+        },
+        "waited_seconds": 13.3,
+        "polls": 3
+      }
+    },
+    {
+      "n": 2,
+      "name": "control: merge the failing pull request",
+      "label": "control",
+      "at": "2026-12-17T07:24:57+00:00",
+      "ok": true,
+      "note": "HTTP 200, the merge was allowed",
+      "evidence": {
+        "merge_attempt": {
+          "http_status": 200,
+          "response_body": {
+            "sha": "4560241df5669014769ea48a9f3cb0e4b683fd2c",
+            "merged": true,
+            "message": "Pull Request successfully merged"
+          },
+          "raw": null,
+          "stderr": null
+        }
+      }
+    },
+    {
+      "n": 3,
+      "name": "steps 1 and 2: the check appears on the pull request",
+      "label": null,
+      "at": "2026-12-17T07:25:22+00:00",
+      "ok": true,
+      "note": "check run `gate` success after 19.6s",
+      "evidence": {
+        "pull_request": "https://github.com/fkberthold/drill-merge-gate/pull/5",
+        "head_sha": "b4ef096fd1da762ccf4a90caf064aedbc8b494ca",
+        "check_runs": {
+          "gate": {
+            "name": "gate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T07:25:07Z",
+            "completed_at": "2026-12-17T07:25:17Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000519369/job/154125404709"
+          }
+        },
+        "waited_seconds": 19.6,
+        "polls": 4
+      }
+    },
+    {
+      "n": 4,
+      "name": "step 3: require the check on main",
+      "label": null,
+      "at": "2026-12-17T07:25:23+00:00",
+      "ok": true,
+      "note": "live after 0.3s and 1 poll(s), contexts ['gate']",
+      "evidence": {
+        "put_status": 200,
+        "requested": {
+          "required_status_checks": {
+            "strict": false,
+            "contexts": [
+              "gate"
+            ]
+          },
+          "enforce_admins": true,
+          "required_pull_request_reviews": null,
+          "restrictions": null
+        },
+        "readback": {
+          "required_status_checks": {
+            "strict": false,
+            "contexts": [
+              "gate"
+            ]
+          },
+          "enforce_admins": true,
+          "url": "https://api.github.com/repos/fkberthold/drill-merge-gate/branches/main/protection"
+        },
+        "waited_seconds": 0.3,
+        "polls": 1
+      }
+    },
+    {
+      "n": 5,
+      "name": "step 4: the failing check with the requirement in place",
+      "label": "subject",
+      "at": "2026-12-17T07:25:39+00:00",
+      "ok": true,
+      "note": "gate failure, mergeable_state blocked, mergeable True",
+      "evidence": {
+        "head_sha": "daaa3087f5fd21b99284590fd7b879eeef8a8651",
+        "pushed_commit": "daaa3087f5fd21b99284590fd7b879eeef8a8651",
+        "head_waited_seconds": 7.2,
+        "head_polls": 2,
+        "check_runs": {
+          "gate": {
+            "name": "gate",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-12-17T07:25:31Z",
+            "completed_at": "2026-12-17T07:25:38Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000585270/job/154125619445"
+          }
+        },
+        "pull_request": {
+          "number": 5,
+          "head_sha": "daaa3087f5fd21b99284590fd7b879eeef8a8651",
+          "base": "main",
+          "mergeable": true,
+          "mergeable_state": "blocked",
+          "html_url": "https://github.com/fkberthold/drill-merge-gate/pull/5"
+        },
+        "check_waited_seconds": 6.8,
+        "check_polls": 2,
+        "state_waited_seconds": 0.5,
+        "state_polls": 1
+      }
+    },
+    {
+      "n": 6,
+      "name": "step 4b: the merge is refused",
+      "label": "the claim",
+      "at": "2026-12-17T07:25:41+00:00",
+      "ok": true,
+      "note": "HTTP 405: Required status check \"gate\" is failing.",
+      "evidence": {
+        "request": "PUT /repos/fkberthold/drill-merge-gate/pulls/5/merge",
+        "merge_attempt": {
+          "http_status": 405,
+          "response_body": {
+            "message": "Required status check \"gate\" is failing.",
+            "documentation_url": "https://docs.github.com/articles/about-protected-branches",
+            "status": "405"
+          },
+          "raw": null,
+          "stderr": "gh: Required status check \"gate\" is failing. (HTTP 405)"
+        },
+        "all_attempts": [
+          {
+            "http_status": 405,
+            "response_body": {
+              "message": "Required status check \"gate\" is failing.",
+              "documentation_url": "https://docs.github.com/articles/about-protected-branches",
+              "status": "405"
+            },
+            "raw": null,
+            "stderr": "gh: Required status check \"gate\" is failing. (HTTP 405)"
+          }
+        ],
+        "gate_conclusion_at_the_time": "failure",
+        "gate_check_run": {
+          "name": "gate",
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": "2026-12-17T07:25:31Z",
+          "completed_at": "2026-12-17T07:25:38Z",
+          "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000585270/job/154125619445"
+        }
+      }
+    },
+    {
+      "n": 7,
+      "name": "positive control: the same required check, passing, merges",
+      "label": "control",
+      "at": "2026-12-17T07:26:07+00:00",
+      "ok": true,
+      "note": "gate success, mergeable_state clean, merge HTTP 200",
+      "evidence": {
+        "check_runs": {
+          "gate": {
+            "name": "gate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T07:25:50Z",
+            "completed_at": "2026-12-17T07:25:56Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000629320/job/154125764770"
+          }
+        },
+        "pull_request": {
+          "number": 5,
+          "head_sha": "6c5fedcd35f1600f63e5f48d1a284d58013da7a4",
+          "base": "main",
+          "mergeable": true,
+          "mergeable_state": "clean",
+          "html_url": "https://github.com/fkberthold/drill-merge-gate/pull/5"
+        },
+        "merge_attempt": {
+          "http_status": 200,
+          "response_body": {
+            "sha": "32843aa521848905aba547f7a3b388bbb0ba88ed",
+            "merged": true,
+            "message": "Pull Request successfully merged"
+          },
+          "raw": null,
+          "stderr": null
+        },
+        "waited_seconds": 13.3,
+        "polls": 3
+      }
+    },
+    {
+      "n": 8,
+      "name": "step 5: the matrix adds check names and the requirement does not",
+      "label": null,
+      "at": "2026-12-17T07:26:31+00:00",
+      "ok": true,
+      "note": "4 check runs, required contexts still ['gate']",
+      "evidence": {
+        "check_runs": {
+          "gate": {
+            "name": "gate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T07:26:27Z",
+            "completed_at": "2026-12-17T07:26:29Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000692197/job/154126072189"
+          },
+          "test (3.12)": {
+            "name": "test (3.12)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T07:26:16Z",
+            "completed_at": "2026-12-17T07:26:25Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000692197/job/154125978094"
+          },
+          "test (3.13)": {
+            "name": "test (3.13)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T07:26:15Z",
+            "completed_at": "2026-12-17T07:26:23Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000692197/job/154125977736"
+          },
+          "test (3.11)": {
+            "name": "test (3.11)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T07:26:15Z",
+            "completed_at": "2026-12-17T07:26:24Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000692197/job/154125977254"
+          }
+        },
+        "protection": {
+          "required_status_checks": {
+            "strict": false,
+            "contexts": [
+              "gate"
+            ]
+          },
+          "enforce_admins": true,
+          "url": "https://api.github.com/repos/fkberthold/drill-merge-gate/branches/main/protection"
+        },
+        "waited_seconds": 19.8,
+        "polls": 4
+      }
+    },
+    {
+      "n": 9,
+      "name": "step 6: one leg red, the other two green, the gate red",
+      "label": "subject",
+      "at": "2026-12-17T07:27:08+00:00",
+      "ok": true,
+      "note": "3.11 failure, 3.12 success, 3.13 success, gate failure, merge HTTP 405",
+      "evidence": {
+        "check_runs": {
+          "gate": {
+            "name": "gate",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-12-17T07:26:59Z",
+            "completed_at": "2026-12-17T07:27:04Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000751975/job/154126326766"
+          },
+          "test (3.13)": {
+            "name": "test (3.13)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T07:26:45Z",
+            "completed_at": "2026-12-17T07:26:57Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000751975/job/154126183557"
+          },
+          "test (3.11)": {
+            "name": "test (3.11)",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-12-17T07:26:41Z",
+            "completed_at": "2026-12-17T07:26:49Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000751975/job/154126183533"
+          },
+          "test (3.12)": {
+            "name": "test (3.12)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T07:26:40Z",
+            "completed_at": "2026-12-17T07:26:48Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000751975/job/154126182967"
+          }
+        },
+        "pull_request": {
+          "number": 6,
+          "head_sha": "7d60f02a3a82b2fd461422410fe6bcbd26fe98c4",
+          "base": "main",
+          "mergeable": true,
+          "mergeable_state": "blocked",
+          "html_url": "https://github.com/fkberthold/drill-merge-gate/pull/6"
+        },
+        "merge_attempt": {
+          "http_status": 405,
+          "response_body": {
+            "message": "Required status check \"gate\" is failing.",
+            "documentation_url": "https://docs.github.com/articles/about-protected-branches",
+            "status": "405"
+          },
+          "raw": null,
+          "stderr": "gh: Required status check \"gate\" is failing. (HTTP 405)"
+        },
+        "all_attempts": [
+          {
+            "http_status": 405,
+            "response_body": {
+              "message": "Required status check \"gate\" is failing.",
+              "documentation_url": "https://docs.github.com/articles/about-protected-branches",
+              "status": "405"
+            },
+            "raw": null,
+            "stderr": "gh: Required status check \"gate\" is failing. (HTTP 405)"
+          }
+        ],
+        "waited_seconds": 26.2,
+        "state_waited_seconds": 0.5,
+        "polls": 5
+      }
+    },
+    {
+      "n": 10,
+      "name": "step 6b: the matrix gate, green, merges",
+      "label": null,
+      "at": "2026-12-17T07:27:46+00:00",
+      "ok": true,
+      "note": "merge HTTP 200",
+      "evidence": {
+        "check_runs": {
+          "gate": {
+            "name": "gate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T07:27:39Z",
+            "completed_at": "2026-12-17T07:27:42Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000839544/job/154126657850"
+          },
+          "test (3.12)": {
+            "name": "test (3.12)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T07:27:17Z",
+            "completed_at": "2026-12-17T07:27:23Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000839544/job/154126477597"
+          },
+          "test (3.11)": {
+            "name": "test (3.11)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T07:27:17Z",
+            "completed_at": "2026-12-17T07:27:23Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000839544/job/154126477540"
+          },
+          "test (3.13)": {
+            "name": "test (3.13)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T07:27:18Z",
+            "completed_at": "2026-12-17T07:27:37Z",
+            "html_url": "https://github.com/fkberthold/drill-merge-gate/actions/runs/50000839544/job/154126477009"
+          }
+        },
+        "pull_request": {
+          "number": 6,
+          "head_sha": "2a984299ae8e9fa6878864bf0958578ac6b770a8",
+          "base": "main",
+          "mergeable": true,
+          "mergeable_state": "clean",
+          "html_url": "https://github.com/fkberthold/drill-merge-gate/pull/6"
+        },
+        "merge_attempt": {
+          "http_status": 200,
+          "response_body": {
+            "sha": "d98e734e143ddf52f8ab9e877c9cbf1c6a4b9742",
+            "merged": true,
+            "message": "Pull Request successfully merged"
+          },
+          "raw": null,
+          "stderr": null
+        }
+      }
+    }
+  ],
+  "api_calls": 60,
+  "rate_limit_remaining_after": 4939
+}
