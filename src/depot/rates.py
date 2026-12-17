@@ -5,7 +5,7 @@ CARRIERS = {"RDX": 420, "NLS": 390, "TRC": 455}
 
 def quote(carrier: str, kg: float) -> int:
     """Price in cents. Billed weight has a floor of one kilogram."""
-    billed = kg
+    billed = max(kg, 1.0)
     return round(CARRIERS[carrier] * billed)
 
 
